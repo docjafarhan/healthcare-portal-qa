@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block body %}<h1>Patient dashboard</h1><p>Welcome, {{ patient }}</p>
+<h2>Book an appointment</h2><form method="post" action="/appointments">
+<label>Lab test <select name="test">{% for t in lab_tests %}<option>{{ t }}</option>{% endfor %}</select></label>
+<label>Date <input type="date" name="date"></label><label>Time <input type="time" name="time"></label>
+<button>Book</button></form>
+<h2>Appointments</h2><table aria-label="Appointments"><thead><tr><th>Test</th><th>Date</th><th>Time</th><th>Status</th><th>Actions</th></tr></thead><tbody>
+{% for a in appointments %}<tr><td>{{ a.test }}</td><td>{{ a.date }}</td><td>{{ a.time }}</td><td>{{ a.status }}</td><td>
+{% if a.status == "Booked" %}<a href="/appointments/{{ a.id }}/reschedule">Reschedule</a>
+<form method="post" action="/appointments/{{ a.id }}/cancel"><button>Cancel</button></form>{% endif %}</td></tr>{% endfor %}
+</tbody></table>{% endblock %}

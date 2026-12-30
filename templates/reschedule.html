@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block body %}<h1>Reschedule {{ a.test }}</h1><form method="post">
+<label>Date <input type="date" name="date" value="{{ a.date }}"></label>
+<label>Time <input type="time" name="time" value="{{ a.time }}"></label><button>Save new time</button></form>{% endblock %}

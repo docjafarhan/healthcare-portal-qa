@@ -1,0 +1,2 @@
+{% extends "base.html" %}{% block body %}<h1>{{ r.test }} report</h1><p>Patient: {{ patient }}</p>
+<p>Result: {{ r.result }}</p><a href="/results/{{ id }}/pdf">Download PDF</a>{% endblock %}

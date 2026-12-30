@@ -1,0 +1,2 @@
+{% extends "base.html" %}{% block body %}<h1>Lab results</h1><ul>
+{% for id, r in reports.items() %}<li><a href="/results/{{ id }}">{{ r.test }} report</a></li>{% endfor %}</ul>{% endblock %}
